@@ -19,7 +19,9 @@ export function SocketProvider({ children }) {
       return;
     }
 
-    const newSocket = io(window.location.origin, {
+    const backendUrl = import.meta.env.VITE_SOCKET_URL || window.location.origin;
+
+    const newSocket = io(backendUrl, {
       auth: { token },
       transports: ['websocket', 'polling'],
       reconnection: true,
